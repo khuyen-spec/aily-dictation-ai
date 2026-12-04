@@ -36,8 +36,11 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <button id="btnToggleTopics" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          <span>📚 Chủ đề</span>
+        </button>
         <button id="btnHistoryModal" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-          <span>📊 Lịch sử & Lỗi sai</span>
+          <span>📊 Lịch sử</span>
           <span id="mistakeBadge" class="hidden px-1.5 py-0.2 text-xs font-bold rounded-full bg-rose-500 text-white">0</span>
         </button>
         <button id="btnCustomModal" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">
@@ -48,14 +51,37 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 flex flex-col gap-5">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 flex flex-col gap-5">
 
-    <!-- Lesson Selector & Progress Bar -->
+    <!-- Topic & Level Browser -->
+    <section id="topicBrowser" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Level Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5" id="levelTabs">
+          <button data-level="ALL" class="level-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">Tất cả</button>
+          <button data-level="Beginner" class="level-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">🌱 Cơ bản (Beginner)</button>
+          <button data-level="Intermediate" class="level-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">⚡ Trung cấp (Intermediate)</button>
+          <button data-level="Advanced" class="level-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">🔥 Nâng cao (Advanced)</button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-64">
+          <input id="topicSearch" type="text" placeholder="Tìm chủ đề..." class="w-full pl-3.5 pr-8 py-1.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+      </div>
+
+      <!-- Topic Cards Grid -->
+      <div id="topicGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-64 overflow-y-auto pr-1"></div>
+    </section>
+
+    <!-- Active Lesson & Progress Bar -->
     <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="flex items-center gap-3 flex-1">
-        <label for="lessonSelect" class="text-xs font-semibold uppercase tracking-wider text-slate-400 whitespace-nowrap">Bài học:</label>
-        <select id="lessonSelect" class="w-full sm:w-auto flex-1 bg-slate-50 border border-slate-200 text-slate-800 text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </select>
+      <div class="flex items-center gap-3 flex-wrap">
+        <span id="activeTopicBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700">Beginner</span>
+        <div>
+          <div id="activeTopicCategory" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Daily Conversation</div>
+          <h2 id="activeTopicTitle" class="text-base font-bold text-slate-900">Can you help me?</h2>
+        </div>
       </div>
 
       <div class="flex items-center gap-3">
@@ -197,6 +223,21 @@
       </div>
 
       <div class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Trình độ</label>
+            <select id="customLevel" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Beginner">Beginner (Cơ bản)</option>
+              <option value="Intermediate" selected>Intermediate (Trung cấp)</option>
+              <option value="Advanced">Advanced (Nâng cao)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nhóm chủ đề</label>
+            <input id="customCategory" type="text" placeholder="Ví dụ: Travel, Work, Lifestyle..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tên bài học</label>
           <input id="customTitle" type="text" placeholder="Ví dụ: Hội thoại gọi cà phê, TED Talk..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -204,7 +245,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Dán đoạn văn bản / hội thoại tiếng Anh</label>
-          <textarea id="customText" rows="5" placeholder="Dán bất kỳ đoạn tiếng Anh nào vào đây. AI sẽ tự động tách thành từng câu ngắn để bạn luyện nghe và gõ..." class="w-full p-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <textarea id="customText" rows="4" placeholder="Dán bất kỳ đoạn tiếng Anh nào vào đây. AI sẽ tự động tách thành từng câu ngắn để bạn luyện nghe và gõ..." class="w-full p-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
 
         <div>
@@ -258,11 +299,14 @@
   </div>
 
   <script>
-    // --- 1. SAMPLE LESSONS DATA ---
+    // --- 1. MULTI-LEVEL & MULTI-TOPIC LESSONS ---
     const defaultLessons = [
       {
-        id: 'conv-1',
-        title: '1. Can you help me? (Hội thoại cơ bản)',
+        id: 'beg-1',
+        title: 'Asking for Directions',
+        category: 'Travel & Daily Life',
+        level: 'Beginner',
+        icon: '🗺️',
         sentences: [
           {
             en: "Excuse me, could you tell me how to get to the train station?",
@@ -275,25 +319,18 @@
             tip: "Từ 'straight ahead' nối âm /t/ sang /ə/: /streɪt əˈhed/. 'Left at' nối âm thành /left ət/."
           },
           {
-            en: "Is it far from here, or can I walk there in ten minutes?",
-            vi: "Từ đây đến đó có xa không, hay tôi có thể đi bộ trong mười phút?",
-            tip: "'Far from' đọc lướt âm /r/, 'walk there' nối nhẹ phụ âm cuối."
-          },
-          {
             en: "It takes about ten minutes on foot, so you don't need a taxi.",
             vi: "Đi bộ mất khoảng mười phút thôi, nên bạn không cần bắt taxi đâu.",
             tip: "'Takes about' nối âm /s/ sang /ə/: /teɪks əˈbaʊt/. 'Don't need' thường nuốt âm /t/ ở cuối 'don't'."
-          },
-          {
-            en: "Thank you so much for your help. Have a great day!",
-            vi: "Cảm ơn bạn rất nhiều vì đã giúp đỡ. Chúc một ngày tốt lành!",
-            tip: "'Thank you' nối thành /ˈθæŋkjuː/, 'Have a' nối thành /ˈhæv ə/."
           }
         ]
       },
       {
-        id: 'conv-2',
-        title: '2. Ordering at a Coffee Shop (Gọi đồ uống)',
+        id: 'beg-2',
+        title: 'Ordering at a Cafe',
+        category: 'Food & Lifestyle',
+        level: 'Beginner',
+        icon: '☕',
         sentences: [
           {
             en: "Hi there, what can I get started for you today?",
@@ -306,11 +343,6 @@
             tip: "'I'd like a' nối âm liên tiếp: /aɪd laɪk ə/. 'Iced latte' nuốt âm /t/ ở cuối 'iced'."
           },
           {
-            en: "Would you like anything to eat with your coffee?",
-            vi: "Bạn có muốn dùng thêm chút đồ ăn gì kèm với cà phê không?",
-            tip: "'Would you' biến âm thành /ˈwʊdʒuː/, 'anything to' giảm âm 'to' thành /tə/."
-          },
-          {
             en: "No thanks, that'll be all for now. How much is it?",
             vi: "Không cảm ơn, hiện tại vậy là đủ rồi. Tổng cộng hết bao nhiêu vậy?",
             tip: "'That'll' đọc lướt thành /ˈðætl/, 'much is it' nối âm thành /mʌtʃ ɪz ɪt/."
@@ -318,8 +350,11 @@
         ]
       },
       {
-        id: 'work-1',
-        title: '3. Workplace Small Talk (Giao tiếp công sở)',
+        id: 'int-1',
+        title: 'Workplace Catch-up',
+        category: 'Career & Meetings',
+        level: 'Intermediate',
+        icon: '💼',
         sentences: [
           {
             en: "Did you get a chance to look over the report I sent yesterday?",
@@ -337,8 +372,52 @@
             tip: "'Catch up' nối âm /tʃ/ sang /ʌ/: /kætʃ ʌp/."
           }
         ]
+      },
+      {
+        id: 'int-2',
+        title: 'Healthy Habits & Routines',
+        category: 'Health & Wellness',
+        level: 'Intermediate',
+        icon: '🏃‍♀️',
+        sentences: [
+          {
+            en: "Consistency matters much more than intensity when building a new habit.",
+            vi: "Sự đều đặn quan trọng hơn cường độ rất nhiều khi xây dựng thói quen mới.",
+            tip: "Nhấn trọng âm vào 'consistency', 'much more', và 'intensity'."
+          },
+          {
+            en: "Getting enough sleep helps your body recover and keeps your focus sharp.",
+            vi: "Ngủ đủ giấc giúp cơ thể phục hồi và giữ sự tập trung luôn sắc bén.",
+            tip: "'Helps your' nối âm /s/ và /j/, 'keeps your' đọc nhanh thành /kiːps jər/."
+          }
+        ]
+      },
+      {
+        id: 'adv-1',
+        title: 'Decision Making & Trade-offs',
+        category: 'Critical Thinking',
+        level: 'Advanced',
+        icon: '🧠',
+        sentences: [
+          {
+            en: "Every choice involves a trade-off between short-term convenience and long-term value.",
+            vi: "Mọi lựa chọn đều đi kèm sự đánh đổi giữa tiện lợi ngắn hạn và giá trị dài hạn.",
+            tip: "Chú ý âm tiết nhấn ở 'involves', 'convenience' /kənˈviːniəns/, và nối âm 'between short-term'."
+          },
+          {
+            en: "Rather than reacting impulsively, take a step back and evaluate the underlying cause.",
+            vi: "Thay vì phản ứng bốc đồng, hãy lùi lại một bước và đánh giá nguyên nhân cốt lõi.",
+            tip: "'Rather than' đọc lướt /ˈrɑːðər ðən/, 'underlying' nhấn âm thứ ba /ˌʌndəˈlaɪɪŋ/."
+          }
+        ]
       }
     ];
+
+    const levelBadgeMap = {
+      Beginner: { label: '🌱 Beginner', cls: 'bg-emerald-100 text-emerald-700' },
+      Intermediate: { label: '⚡ Intermediate', cls: 'bg-amber-100 text-amber-800' },
+      Advanced: { label: '🔥 Advanced', cls: 'bg-violet-100 text-violet-700' }
+    };
 
     // --- 2. APP STATE & PERSISTENCE ---
     let lessons = JSON.parse(localStorage.getItem('dd_custom_lessons') || 'null') || [...defaultLessons];
@@ -349,11 +428,18 @@
     let currentSentenceIndex = 0;
     let currentSpeed = 1;
     let currentAccent = 'en-US';
+    let selectedLevelFilter = 'ALL';
+    let searchQuery = '';
     let isSentenceSolved = false;
     let uploadedAudioUrl = null;
 
     // --- 3. DOM ELEMENTS ---
-    const lessonSelect = document.getElementById('lessonSelect');
+    const topicBrowser = document.getElementById('topicBrowser');
+    const topicGrid = document.getElementById('topicGrid');
+    const topicSearch = document.getElementById('topicSearch');
+    const activeTopicBadge = document.getElementById('activeTopicBadge');
+    const activeTopicCategory = document.getElementById('activeTopicCategory');
+    const activeTopicTitle = document.getElementById('activeTopicTitle');
     const progressText = document.getElementById('progressText');
     const progressBar = document.getElementById('progressBar');
     const btnPlay = document.getElementById('btnPlay');
@@ -376,22 +462,67 @@
     const btnAiExplain = document.getElementById('btnAiExplain');
     const aiExplainBox = document.getElementById('aiExplainBox');
 
-    // --- 4. INITIALIZATION ---
+    // --- 4. INITIALIZATION & TOPIC BROWSER ---
     function init() {
-      renderLessonDropdown();
+      renderTopicGrid();
       loadSentence();
       updateStatsUI();
     }
 
-    function renderLessonDropdown() {
-      lessonSelect.innerHTML = '';
-      lessons.forEach((lesson, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx;
-        opt.textContent = lesson.title;
-        lessonSelect.appendChild(opt);
+    function renderTopicGrid() {
+      topicGrid.innerHTML = '';
+
+      const filtered = lessons
+        .map((lesson, idx) => ({ lesson, idx }))
+        .filter(({ lesson }) => {
+          const matchesLevel = selectedLevelFilter === 'ALL' || lesson.level === selectedLevelFilter;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesQuery = !q ||
+            lesson.title.toLowerCase().includes(q) ||
+            (lesson.category || '').toLowerCase().includes(q) ||
+            (lesson.level || '').toLowerCase().includes(q);
+          return matchesLevel && matchesQuery;
+        });
+
+      if (filtered.length === 0) {
+        topicGrid.innerHTML = `<div class="col-span-full text-center py-6 text-sm text-slate-400">Không tìm thấy chủ đề phù hợp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ lesson, idx }) => {
+        const isActive = idx === currentLessonIndex;
+        const badge = levelBadgeMap[lesson.level] || levelBadgeMap.Intermediate;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `text-left p-3.5 rounded-xl border transition flex flex-col justify-between gap-2 ${
+          isActive
+            ? 'border-indigo-500 bg-indigo-50/60 ring-2 ring-indigo-500/20'
+            : 'border-slate-200 bg-slate-50/50 hover:border-indigo-300 hover:bg-white'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${lesson.icon || '🎧'}</span>
+              <span class="font-bold text-sm text-slate-900 line-clamp-1">${lesson.title}</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${badge.cls}">${badge.label}</span>
+            <span class="text-xs text-slate-400 font-medium">${lesson.sentences.length} câu</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          currentLessonIndex = idx;
+          currentSentenceIndex = 0;
+          renderTopicGrid();
+          loadSentence();
+        });
+
+        topicGrid.appendChild(card);
       });
-      lessonSelect.value = currentLessonIndex;
     }
 
     function getCurrentSentence() {
@@ -401,6 +532,12 @@
     function loadSentence() {
       const lesson = lessons[currentLessonIndex];
       const total = lesson.sentences.length;
+      const badge = levelBadgeMap[lesson.level] || levelBadgeMap.Intermediate;
+
+      activeTopicBadge.textContent = badge.label;
+      activeTopicBadge.className = `text-xs font-bold px-2.5 py-1 rounded-lg ${badge.cls}`;
+      activeTopicCategory.textContent = lesson.category || 'General English';
+      activeTopicTitle.textContent = lesson.title;
 
       progressText.textContent = `${currentSentenceIndex + 1} / ${total}`;
       progressBar.style.width = `${((currentSentenceIndex + 1) / total) * 100}%`;
@@ -435,7 +572,6 @@
       utterance.lang = currentAccent;
       utterance.rate = currentSpeed;
 
-      // Pick best matching voice if available
       const voices = window.speechSynthesis.getVoices();
       const matchedVoice = voices.find(v => v.lang.includes(currentAccent) && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha') || v.name.includes('Daniel')))
         || voices.find(v => v.lang.includes(currentAccent));
@@ -499,7 +635,6 @@
           span.textContent = tWord;
           span.classList.add('bg-emerald-100', 'text-emerald-800');
         } else {
-          // Mask wrong/missing word like DailyDictation: first letter + asterisks
           const maskLen = Math.max(cleanTarget.length - 1, 2);
           const hintChar = cleanUser.length > 0 && cleanUser[0] === cleanTarget[0] ? tWord[0] : '*';
           span.textContent = hintChar + '*'.repeat(maskLen);
@@ -512,7 +647,6 @@
       resultBox.classList.remove('hidden');
 
       if (accuracy === 100) {
-        // Solved!
         isSentenceSolved = true;
         resultBox.className = 'mt-2 p-4 rounded-xl border border-emerald-200 bg-emerald-50/60';
         resultStatus.textContent = '🎉 Chính xác hoàn toàn!';
@@ -531,7 +665,6 @@
 
         recordAttempt(100, true);
       } else {
-        // Needs retry
         resultBox.className = 'mt-2 p-4 rounded-xl border border-rose-200 bg-rose-50/40';
         resultStatus.textContent = 'Chưa chính xác — Nghe lại và sửa các từ màu đỏ nhé!';
         resultStatus.className = 'text-sm font-bold text-rose-700';
@@ -613,7 +746,7 @@
         loadSentence();
         speakCurrentSentence();
       } else {
-        alert('🎉 Chúc mừng! Bạn đã hoàn thành tất cả các câu trong bài này.');
+        alert('🎉 Chúc mừng! Bạn đã hoàn thành tất cả các câu trong chủ đề này.');
         currentSentenceIndex = 0;
         loadSentence();
       }
@@ -660,6 +793,28 @@
     btnReveal.addEventListener('click', revealFullAnswer);
     btnAiExplain.addEventListener('click', generateAiExplanation);
 
+    document.getElementById('btnToggleTopics').addEventListener('click', () => {
+      topicBrowser.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.level-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.level-tab').forEach(t => {
+          t.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          t.classList.add('bg-slate-100', 'text-slate-600');
+        });
+        tab.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+        tab.classList.remove('bg-slate-100', 'text-slate-600');
+        selectedLevelFilter = tab.dataset.level;
+        renderTopicGrid();
+      });
+    });
+
+    topicSearch.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderTopicGrid();
+    });
+
     btnPrev.addEventListener('click', () => {
       if (currentSentenceIndex > 0) {
         currentSentenceIndex--;
@@ -670,13 +825,6 @@
 
     btnNext.addEventListener('click', goToNextSentence);
 
-    lessonSelect.addEventListener('change', (e) => {
-      currentLessonIndex = parseInt(e.target.value, 10);
-      currentSentenceIndex = 0;
-      loadSentence();
-    });
-
-    // Speed buttons
     document.querySelectorAll('.speed-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.speed-btn').forEach(b => {
@@ -690,7 +838,6 @@
       });
     });
 
-    // Accent buttons
     document.querySelectorAll('.accent-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.accent-btn').forEach(b => {
@@ -704,10 +851,8 @@
       });
     });
 
-    // Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
-      // Ignore shortcuts if typing inside modal inputs
-      if (e.target.id === 'customTitle' || e.target.id === 'customText') return;
+      if (['customTitle', 'customText', 'customCategory', 'topicSearch'].includes(e.target.id)) return;
 
       if (e.key === 'Tab' || e.key === 'Control') {
         e.preventDefault();
@@ -735,16 +880,17 @@
     });
 
     document.getElementById('saveCustomLesson').addEventListener('click', () => {
+      const level = document.getElementById('customLevel').value;
+      const category = document.getElementById('customCategory').value.trim() || 'Custom Topic';
       const title = document.getElementById('customTitle').value.trim() || `Bài tự tạo #${lessons.length + 1}`;
       const rawText = document.getElementById('customText').value.trim();
       const audioFile = document.getElementById('customAudioFile').files[0];
 
       if (!rawText) {
-        alert('Vui lòng dán nội dung tiếng Anh để AI tách câu.');
+        alert('Vui lòng dán nội dung tiếng Anh để tách câu.');
         return;
       }
 
-      // Split text into sentences cleanly
       const splitSentences = rawText
         .match(/[^.!?]+[.!?]+|[^.!?]+$/g)
         .map(s => s.trim())
@@ -759,7 +905,10 @@
 
       lessons.push({
         id: 'custom-' + Date.now(),
-        title: '✨ ' + title,
+        title,
+        category,
+        level,
+        icon: '✨',
         sentences: splitSentences
       });
 
@@ -775,16 +924,16 @@
 
       currentLessonIndex = lessons.length - 1;
       currentSentenceIndex = 0;
-      renderLessonDropdown();
+      renderTopicGrid();
       loadSentence();
 
       customModal.classList.add('hidden');
       customModal.classList.remove('flex');
       document.getElementById('customTitle').value = '';
       document.getElementById('customText').value = '';
+      document.getElementById('customCategory').value = '';
     });
 
-    // History Modal
     const historyModal = document.getElementById('historyModal');
     document.getElementById('btnHistoryModal').addEventListener('click', () => {
       document.getElementById('statCompleted').textContent = stats.completed;
@@ -821,20 +970,22 @@
       if (mistakeBank.length === 0) return;
       const reviewLesson = {
         id: 'mistakes-' + Date.now(),
-        title: `🎯 Ôn tập ${mistakeBank.length} câu từng nghe nhầm`,
+        title: `Ôn tập ${mistakeBank.length} câu từng nghe nhầm`,
+        category: 'Mistake Review',
+        level: 'Intermediate',
+        icon: '🎯',
         sentences: mistakeBank.map(m => ({ en: m.en, vi: m.vi, tip: m.tip }))
       };
       lessons.push(reviewLesson);
       currentLessonIndex = lessons.length - 1;
       currentSentenceIndex = 0;
-      renderLessonDropdown();
+      renderTopicGrid();
       loadSentence();
 
       historyModal.classList.add('hidden');
       historyModal.classList.remove('flex');
     });
 
-    // Load voices asynchronously on Chrome
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => {};
     }
