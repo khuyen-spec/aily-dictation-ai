@@ -80,23 +80,44 @@
         <span id="activeTopicBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700">Beginner</span>
         <div>
           <div id="activeTopicCategory" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Daily Conversation</div>
-          <h2 id="activeTopicTitle" class="text-base font-bold text-slate-900">Can you help me?</h2>
+          <h2 id="activeTopicTitle" class="text-base font-bold text-slate-900">Asking for Directions</h2>
         </div>
       </div>
 
       <div class="flex items-center gap-3">
         <div class="text-right">
           <div class="text-xs text-slate-500">Tiến độ bài này</div>
-          <div id="progressText" class="text-sm font-bold text-indigo-600">1 / 5</div>
+          <div id="progressText" class="text-sm font-bold text-indigo-600">1 / 3</div>
         </div>
         <div class="w-28 h-2.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 20%"></div>
+          <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 33%"></div>
         </div>
       </div>
     </section>
 
-    <!-- Audio Player Card -->
-    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+    <!-- Audio & Video Player Card -->
+    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+      <!-- YouTube Video Embed (shown only when current lesson has youtubeId) -->
+      <div id="youtubePlayerWrapper" class="hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 flex items-center gap-1.5">
+            <span>▶ Video YouTube đính kèm</span>
+          </span>
+          <button id="btnToggleVideo" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800">Ẩn / Hiện video</button>
+        </div>
+        <div id="youtubeFrameBox" class="aspect-video w-full rounded-xl overflow-hidden bg-slate-900 border border-slate-200">
+          <iframe
+            id="youtubeFrame"
+            class="w-full h-full"
+            src=""
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
       <div class="flex flex-wrap items-center justify-between gap-4">
         <!-- Play / Replay Controls -->
         <div class="flex items-center gap-3">
@@ -134,13 +155,13 @@
       </div>
 
       <!-- Optional uploaded audio file player -->
-      <div id="customAudioWrapper" class="hidden mt-4 pt-4 border-t border-slate-100">
+      <div id="customAudioWrapper" class="hidden pt-3 border-t border-slate-100">
         <div class="text-xs text-slate-500 mb-1.5 font-medium">File âm thanh bạn đã tải lên:</div>
         <audio id="uploadedAudioPlayer" controls class="w-full h-9"></audio>
       </div>
 
       <!-- Shortcuts hint -->
-      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-400">
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-400">
         <span>Phím tắt:</span>
         <span><kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono-code">Tab</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono-code">Ctrl</kbd> Nghe lại</span>
         <span><kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono-code">Enter</kbd> Kiểm tra / Câu tiếp</span>
@@ -216,7 +237,7 @@
 
   <!-- Modal 1: Create Custom AI Lesson -->
   <div id="customModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-slate-900">✨ Tạo bài luyện nghe bằng AI</h3>
         <button id="closeCustomModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
@@ -244,8 +265,14 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Dán đoạn văn bản / hội thoại tiếng Anh</label>
-          <textarea id="customText" rows="4" placeholder="Dán bất kỳ đoạn tiếng Anh nào vào đây. AI sẽ tự động tách thành từng câu ngắn để bạn luyện nghe và gõ..." class="w-full p-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Link video YouTube (tùy chọn)</label>
+          <input id="customYoutubeUrl" type="text" placeholder="Dán link youtube.com/watch?v=... hoặc youtu.be/..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <p class="text-[11px] text-slate-400 mt-1">Video sẽ hiển thị phía trên khu vực gõ để bạn đối chiếu ngữ cảnh.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Dán đoạn văn bản / lời thoại tiếng Anh</label>
+          <textarea id="customText" rows="4" placeholder="Dán bất kỳ đoạn tiếng Anh nào vào đây. Hệ thống sẽ tự động tách thành từng câu ngắn để bạn luyện nghe và gõ..." class="w-full p-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
 
         <div>
@@ -307,6 +334,7 @@
         category: 'Travel & Daily Life',
         level: 'Beginner',
         icon: '🗺️',
+        youtubeId: '',
         sentences: [
           {
             en: "Excuse me, could you tell me how to get to the train station?",
@@ -331,6 +359,7 @@
         category: 'Food & Lifestyle',
         level: 'Beginner',
         icon: '☕',
+        youtubeId: '',
         sentences: [
           {
             en: "Hi there, what can I get started for you today?",
@@ -355,6 +384,7 @@
         category: 'Career & Meetings',
         level: 'Intermediate',
         icon: '💼',
+        youtubeId: '',
         sentences: [
           {
             en: "Did you get a chance to look over the report I sent yesterday?",
@@ -379,6 +409,7 @@
         category: 'Health & Wellness',
         level: 'Intermediate',
         icon: '🏃‍♀️',
+        youtubeId: '',
         sentences: [
           {
             en: "Consistency matters much more than intensity when building a new habit.",
@@ -398,6 +429,7 @@
         category: 'Critical Thinking',
         level: 'Advanced',
         icon: '🧠',
+        youtubeId: '',
         sentences: [
           {
             en: "Every choice involves a trade-off between short-term convenience and long-term value.",
@@ -440,6 +472,10 @@
     const activeTopicBadge = document.getElementById('activeTopicBadge');
     const activeTopicCategory = document.getElementById('activeTopicCategory');
     const activeTopicTitle = document.getElementById('activeTopicTitle');
+    const youtubePlayerWrapper = document.getElementById('youtubePlayerWrapper');
+    const youtubeFrameBox = document.getElementById('youtubeFrameBox');
+    const youtubeFrame = document.getElementById('youtubeFrame');
+    const btnToggleVideo = document.getElementById('btnToggleVideo');
     const progressText = document.getElementById('progressText');
     const progressBar = document.getElementById('progressBar');
     const btnPlay = document.getElementById('btnPlay');
@@ -462,9 +498,34 @@
     const btnAiExplain = document.getElementById('btnAiExplain');
     const aiExplainBox = document.getElementById('aiExplainBox');
 
-    // --- 4. INITIALIZATION & TOPIC BROWSER ---
+    // --- 4. YOUTUBE HELPER ---
+    function extractYoutubeId(input) {
+      if (!input) return '';
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : '';
+    }
+
+    function renderYoutubePlayer(lesson) {
+      const vid = extractYoutubeId(lesson.youtubeId || '');
+      if (vid) {
+        const nextSrc = `https://www.youtube.com/embed/${vid}`;
+        if (youtubeFrame.src !== nextSrc) {
+          youtubeFrame.src = nextSrc;
+        }
+        youtubePlayerWrapper.classList.remove('hidden');
+        youtubeFrameBox.classList.remove('hidden');
+      } else {
+        youtubeFrame.src = '';
+        youtubePlayerWrapper.classList.add('hidden');
+      }
+    }
+
+    // --- 5. INITIALIZATION & TOPIC BROWSER ---
     function init() {
       renderTopicGrid();
+      loadLessonHeaderAndVideo();
       loadSentence();
       updateStatsUI();
     }
@@ -492,6 +553,7 @@
       filtered.forEach(({ lesson, idx }) => {
         const isActive = idx === currentLessonIndex;
         const badge = levelBadgeMap[lesson.level] || levelBadgeMap.Intermediate;
+        const hasVideo = Boolean(extractYoutubeId(lesson.youtubeId || ''));
 
         const card = document.createElement('button');
         card.type = 'button';
@@ -507,6 +569,7 @@
               <span class="text-xl">${lesson.icon || '🎧'}</span>
               <span class="font-bold text-sm text-slate-900 line-clamp-1">${lesson.title}</span>
             </div>
+            ${hasVideo ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 shrink-0">▶ YT</span>' : ''}
           </div>
           <div class="flex items-center justify-between gap-2 pt-1">
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${badge.cls}">${badge.label}</span>
@@ -518,11 +581,24 @@
           currentLessonIndex = idx;
           currentSentenceIndex = 0;
           renderTopicGrid();
+          loadLessonHeaderAndVideo();
           loadSentence();
         });
 
         topicGrid.appendChild(card);
       });
+    }
+
+    function loadLessonHeaderAndVideo() {
+      const lesson = lessons[currentLessonIndex];
+      const badge = levelBadgeMap[lesson.level] || levelBadgeMap.Intermediate;
+
+      activeTopicBadge.textContent = badge.label;
+      activeTopicBadge.className = `text-xs font-bold px-2.5 py-1 rounded-lg ${badge.cls}`;
+      activeTopicCategory.textContent = lesson.category || 'General English';
+      activeTopicTitle.textContent = lesson.title;
+
+      renderYoutubePlayer(lesson);
     }
 
     function getCurrentSentence() {
@@ -532,12 +608,6 @@
     function loadSentence() {
       const lesson = lessons[currentLessonIndex];
       const total = lesson.sentences.length;
-      const badge = levelBadgeMap[lesson.level] || levelBadgeMap.Intermediate;
-
-      activeTopicBadge.textContent = badge.label;
-      activeTopicBadge.className = `text-xs font-bold px-2.5 py-1 rounded-lg ${badge.cls}`;
-      activeTopicCategory.textContent = lesson.category || 'General English';
-      activeTopicTitle.textContent = lesson.title;
 
       progressText.textContent = `${currentSentenceIndex + 1} / ${total}`;
       progressBar.style.width = `${((currentSentenceIndex + 1) / total) * 100}%`;
@@ -559,7 +629,7 @@
       userInput.focus();
     }
 
-    // --- 5. SPEECH SYNTHESIS (AUDIO ENGINE) ---
+    // --- 6. SPEECH SYNTHESIS (AUDIO ENGINE) ---
     function speakCurrentSentence() {
       if (!('speechSynthesis' in window)) {
         alert('Trình duyệt của bạn không hỗ trợ đọc giọng nói AI.');
@@ -598,7 +668,7 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    // --- 6. TEXT NORMALIZATION & DIFF ALGORITHM ---
+    // --- 7. TEXT NORMALIZATION & DIFF ALGORITHM ---
     function cleanWord(w) {
       return w.toLowerCase().replace(/[.,!?;:"()]/g, '').trim();
     }
@@ -679,7 +749,7 @@
       }
     }
 
-    // --- 7. AI MISTAKE EXPLANATION GENERATOR ---
+    // --- 8. AI MISTAKE EXPLANATION GENERATOR ---
     function generateAiExplanation() {
       const targetObj = getCurrentSentence();
       const targetWords = targetObj.en.split(/\s+/);
@@ -719,7 +789,7 @@
       aiExplainBox.classList.remove('hidden');
     }
 
-    // --- 8. HINT & REVEAL ---
+    // --- 9. HINT & REVEAL ---
     function giveNextWordHint() {
       const targetWords = getCurrentSentence().en.split(/\s+/);
       const currentWords = userInput.value.trim() ? userInput.value.trim().split(/\s+/) : [];
@@ -752,7 +822,7 @@
       }
     }
 
-    // --- 9. STATS & MISTAKE BANK STORAGE ---
+    // --- 10. STATS & MISTAKE BANK STORAGE ---
     function recordAttempt(accuracy, isComplete) {
       stats.attempts += 1;
       stats.totalAccuracy += accuracy;
@@ -786,12 +856,16 @@
       }
     }
 
-    // --- 10. EVENT LISTENERS ---
+    // --- 11. EVENT LISTENERS ---
     btnPlay.addEventListener('click', speakCurrentSentence);
     btnCheck.addEventListener('click', checkAnswer);
     btnHint.addEventListener('click', giveNextWordHint);
     btnReveal.addEventListener('click', revealFullAnswer);
     btnAiExplain.addEventListener('click', generateAiExplanation);
+
+    btnToggleVideo.addEventListener('click', () => {
+      youtubeFrameBox.classList.toggle('hidden');
+    });
 
     document.getElementById('btnToggleTopics').addEventListener('click', () => {
       topicBrowser.classList.toggle('hidden');
@@ -852,7 +926,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (['customTitle', 'customText', 'customCategory', 'topicSearch'].includes(e.target.id)) return;
+      if (['customTitle', 'customText', 'customCategory', 'customYoutubeUrl', 'topicSearch'].includes(e.target.id)) return;
 
       if (e.key === 'Tab' || e.key === 'Control') {
         e.preventDefault();
@@ -866,7 +940,7 @@
       }
     });
 
-    // --- 11. MODALS (CUSTOM AI LESSON & HISTORY) ---
+    // --- 12. MODALS (CUSTOM AI LESSON & HISTORY) ---
     const customModal = document.getElementById('customModal');
     document.getElementById('btnCustomModal').addEventListener('click', () => {
       customModal.classList.remove('hidden');
@@ -883,11 +957,18 @@
       const level = document.getElementById('customLevel').value;
       const category = document.getElementById('customCategory').value.trim() || 'Custom Topic';
       const title = document.getElementById('customTitle').value.trim() || `Bài tự tạo #${lessons.length + 1}`;
+      const rawYoutube = document.getElementById('customYoutubeUrl').value.trim();
+      const youtubeId = extractYoutubeId(rawYoutube);
       const rawText = document.getElementById('customText').value.trim();
       const audioFile = document.getElementById('customAudioFile').files[0];
 
       if (!rawText) {
         alert('Vui lòng dán nội dung tiếng Anh để tách câu.');
+        return;
+      }
+
+      if (rawYoutube && !youtubeId) {
+        alert('Link YouTube chưa hợp lệ. Hãy thử dán link dạng youtube.com/watch?v=... hoặc youtu.be/...');
         return;
       }
 
@@ -908,7 +989,8 @@
         title,
         category,
         level,
-        icon: '✨',
+        icon: youtubeId ? '🎬' : '✨',
+        youtubeId,
         sentences: splitSentences
       });
 
@@ -925,11 +1007,13 @@
       currentLessonIndex = lessons.length - 1;
       currentSentenceIndex = 0;
       renderTopicGrid();
+      loadLessonHeaderAndVideo();
       loadSentence();
 
       customModal.classList.add('hidden');
       customModal.classList.remove('flex');
       document.getElementById('customTitle').value = '';
+      document.getElementById('customYoutubeUrl').value = '';
       document.getElementById('customText').value = '';
       document.getElementById('customCategory').value = '';
     });
@@ -974,12 +1058,14 @@
         category: 'Mistake Review',
         level: 'Intermediate',
         icon: '🎯',
+        youtubeId: '',
         sentences: mistakeBank.map(m => ({ en: m.en, vi: m.vi, tip: m.tip }))
       };
       lessons.push(reviewLesson);
       currentLessonIndex = lessons.length - 1;
       currentSentenceIndex = 0;
       renderTopicGrid();
+      loadLessonHeaderAndVideo();
       loadSentence();
 
       historyModal.classList.add('hidden');
